@@ -52,6 +52,7 @@ public class NetworkDiscoveryTab {
 
     private Consumer<String> onHostSelectedForScan;
     private VBox rootContainer;
+    private TableView<DiscoveredHost> table;
 
     public NetworkDiscoveryTab() {
         this.tab = new Tab("Descubrimiento de Red");
@@ -116,7 +117,7 @@ public class NetworkDiscoveryTab {
         progressBox.getChildren().addAll(progressBar, lblStatus);
 
         // Tabla de Hosts
-        TableView<DiscoveredHost> table = buildTable();
+        table = buildTable();
         VBox.setVgrow(table, Priority.ALWAYS);
 
         table.getSelectionModel().selectedItemProperty().addListener((obs, oldV, newV) -> {
@@ -138,11 +139,12 @@ public class NetworkDiscoveryTab {
         }
     }
 
+    @SuppressWarnings("unchecked")
     private TableView<DiscoveredHost> buildTable() {
-        TableView<DiscoveredHost> table = new TableView<>(hostList);
+        TableView<DiscoveredHost> tv = new TableView<>(hostList);
         Label placeholder = new Label("No se han escaneado subredes aún. Presione 'Escanear Subred (/24)'.");
         placeholder.setStyle("-fx-text-fill: #6c7086; -fx-font-size: 12px;");
-        table.setPlaceholder(placeholder);
+        tv.setPlaceholder(placeholder);
 
         TableColumn<DiscoveredHost, String> colIp = new TableColumn<>("Dirección IPv4");
         colIp.setCellValueFactory(c -> c.getValue().ipProperty());
@@ -197,8 +199,8 @@ public class NetworkDiscoveryTab {
             }
         });
 
-        table.getColumns().addAll(colIp, colHost, colStatus, colPing);
-        return table;
+        tv.getColumns().addAll(colIp, colHost, colStatus, colPing);
+        return tv;
     }
 
     private void startDiscovery() {
@@ -258,12 +260,8 @@ public class NetworkDiscoveryTab {
     }
 
     private void sendSelectedHost() {
-        DiscoveredHost selected = hostList.stream()
-            .filter(h -> h != null && h.getIp() != null)
-            .findFirst()
-            .orElse(null);
-
-        if (selected != null && onHostSelectedForScan != null) {
+        DiscoveredHost selected = (table != null) ? table.getSelectionModel().getSelectedItem() : null;
+        if (selected != null && selected.getIp() != null && onHostSelectedForScan != null) {
             onHostSelectedForScan.accept(selected.getIp());
         }
     }
