@@ -18,4 +18,3 @@ Sistema Avanzado de Análisis, Monitoreo de Redes y Detección de Anomalías por
 ## Equipo
 - Ramos Fernández Josué Miguel
 - Ccasani Ticuña Angel Daniel
-- Tapia Pareja Jose Luis

@@ -36,7 +36,7 @@ import java.util.List;
 public class NetShieldApp extends Application {
 
     private final List<Node> views = new ArrayList<>();
-    private final Button[] navButtons = new Button[6];
+    private final Button[] navButtons = new Button[7];
     private int currentIndex = 0;
     private boolean isAnimating = false;
     private StackPane contentViewport;
@@ -48,13 +48,14 @@ public class NetShieldApp extends Application {
         // 1. Banner Superior
         VBox banner = buildBanner();
 
-        // 2. Inicializar los 6 módulos de NetShield 2.0
+        // 2. Inicializar los 7 módulos de NetShield 2.0
         DashboardTab dashboardTab = new DashboardTab(scannerService);
         TrafficMonitorTab trafficTab = new TrafficMonitorTab();
         MetricsTab metricsTab = new MetricsTab();
         RemediationTab remediationTab = new RemediationTab();
         NetworkDiscoveryTab discoveryTab = new NetworkDiscoveryTab();
         TestbedTab testbedTab = new TestbedTab();
+        DefenseSimulatorTab defenseTab = new DefenseSimulatorTab();
 
         // Extraer vistas principales
         views.add(dashboardTab.getRoot());
@@ -63,6 +64,7 @@ public class NetShieldApp extends Application {
         views.add(remediationTab.getRoot());
         views.add(discoveryTab.getRoot());
         views.add(testbedTab.getRoot());
+        views.add(defenseTab.getRoot());
 
         // 3. Contenedor de Contenido con viewport recortado para transiciones fluidas
         contentViewport = new StackPane();
@@ -120,13 +122,14 @@ public class NetShieldApp extends Application {
 
         Scene scene = new Scene(root, 1260, 820);
 
-        // Atajos de teclado para cambio rápido de pestañas (Ctrl+1 a Ctrl+6)
+        // Atajos de teclado para cambio rápido de pestañas (Ctrl+1 a Ctrl+7)
         scene.getAccelerators().put(new KeyCodeCombination(KeyCode.DIGIT1, KeyCombination.CONTROL_DOWN), () -> selectTab(0));
         scene.getAccelerators().put(new KeyCodeCombination(KeyCode.DIGIT2, KeyCombination.CONTROL_DOWN), () -> selectTab(1));
         scene.getAccelerators().put(new KeyCodeCombination(KeyCode.DIGIT3, KeyCombination.CONTROL_DOWN), () -> selectTab(2));
         scene.getAccelerators().put(new KeyCodeCombination(KeyCode.DIGIT4, KeyCombination.CONTROL_DOWN), () -> selectTab(3));
         scene.getAccelerators().put(new KeyCodeCombination(KeyCode.DIGIT5, KeyCombination.CONTROL_DOWN), () -> selectTab(4));
         scene.getAccelerators().put(new KeyCodeCombination(KeyCode.DIGIT6, KeyCombination.CONTROL_DOWN), () -> selectTab(5));
+        scene.getAccelerators().put(new KeyCodeCombination(KeyCode.DIGIT7, KeyCombination.CONTROL_DOWN), () -> selectTab(6));
 
         // Cargar hoja de estilo CSS
         URL cssResource = getClass().getResource("/css/netshield.css");
@@ -214,9 +217,10 @@ public class NetShieldApp extends Application {
             "Dashboard & Escaneo",
             "Monitoreo de Tráfico",
             "Métricas & Latencia",
-            "Plan de Remediación & Reportes",
+            "Remediación & Reportes",
             "Descubrimiento de Red",
-            "Laboratorio DDoS"
+            "Laboratorio Local",
+            "Simulador de Defensa"
         };
 
         String[] icons = {
@@ -225,7 +229,8 @@ public class NetShieldApp extends Application {
             UiUtil.PATH_CHART,
             UiUtil.PATH_CLIPBOARD,
             UiUtil.PATH_NETWORK,
-            UiUtil.PATH_LAB
+            UiUtil.PATH_LAB,
+            UiUtil.PATH_SHIELD
         };
 
         for (int i = 0; i < titles.length; i++) {
@@ -246,7 +251,7 @@ public class NetShieldApp extends Application {
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
 
-        Label shortcutHint = new Label("Atajos: Ctrl+1 a Ctrl+6");
+        Label shortcutHint = new Label("Atajos: Ctrl+1 a Ctrl+7");
         shortcutHint.setStyle("-fx-text-fill: #585b70; -fx-font-size: 10px; -fx-padding: 0 10 0 0;");
 
         navBar.getChildren().addAll(spacer, shortcutHint);

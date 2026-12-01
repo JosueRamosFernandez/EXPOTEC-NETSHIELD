@@ -31,34 +31,40 @@
     -fx-background-color: #11111b;
     -fx-border-color: transparent transparent #313244 transparent;
     -fx-border-width: 0 0 1 0;
-    -fx-padding: 4 16 0 16;
+    -fx-padding: 4 14 0 14;
 }
 
-.nav-tab {
+.nav-bar .nav-tab {
     -fx-background-color: transparent;
     -fx-text-fill: #a6adc8;
-    -fx-font-size: 12px;
+    -fx-font-size: 11.5px;
     -fx-font-weight: bold;
-    -fx-padding: 8 16 10 16;
+    -fx-padding: 8 12 10 12;
     -fx-background-radius: 8 8 0 0;
     -fx-border-radius: 8 8 0 0;
     -fx-border-color: transparent transparent transparent transparent;
     -fx-border-width: 0 0 3 0;
     -fx-cursor: hand;
     -fx-alignment: CENTER_LEFT;
+    -fx-effect: null;
 }
 
-.nav-tab:hover {
+.nav-bar .nav-tab:hover {
     -fx-background-color: #1e1e2e;
     -fx-text-fill: #cdd6f4;
+    -fx-effect: null;
 }
 
-.nav-tab-active {
+.nav-bar .nav-tab-active {
     -fx-background-color: #212133;
     -fx-text-fill: #89b4fa;
     -fx-border-color: transparent transparent #89b4fa transparent;
     -fx-border-width: 0 0 3 0;
-    -fx-effect: dropshadow(gaussian, rgba(137, 180, 250, 0.3), 10, 0, 0, 2);
+    -fx-effect: dropshadow(gaussian, rgba(137, 180, 250, 0.25), 8, 0, 0, 1);
+}
+
+.nav-bar .nav-tab:pressed {
+    -fx-translate-y: 0px;
 }
 
 /* ── Barra de Estado Inferior ── */
